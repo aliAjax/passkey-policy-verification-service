@@ -16,7 +16,6 @@ type Repository interface {
 type MemoryRepository struct {
 	mu     sync.RWMutex
 	values map[string]Credential
-	listed []Credential
 }
 
 func NewMemoryRepository() *MemoryRepository {
@@ -43,14 +42,14 @@ func (r *MemoryRepository) Get(_ context.Context, t, id string) (Credential, err
 func (r *MemoryRepository) ListByUser(_ context.Context, t, u string) ([]Credential, error) {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
-	r.listed = r.listed[:0]
+	listed := make([]Credential, 0)
 	for _, c := range r.values {
 		if c.TenantID == t && c.UserID == u {
 			c.PublicKey = nil
-			r.listed = append(r.listed, c)
+			listed = append(listed, c)
 		}
 	}
-	return r.listed, nil
+	return listed, nil
 }
 func (r *MemoryRepository) Update(_ context.Context, c Credential) error {
 	r.mu.Lock()

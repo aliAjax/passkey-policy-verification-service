@@ -27,7 +27,6 @@ type Server struct {
 	audits         *audit.Service
 	log            *slog.Logger
 	started        time.Time
-	credentialView []credential.Credential
 }
 
 func NewServer(r *rp.Service, reg *registration.Service, a *assertion.Service, cr credential.Repository, rs *risk.Service, se *session.Service, au *audit.Service, log *slog.Logger) *Server {
@@ -201,8 +200,7 @@ func (s *Server) userCredentials(w http.ResponseWriter, r *http.Request) {
 		writeError(w, err, http.StatusBadRequest)
 		return
 	}
-	s.credentialView = list
-	writeJSON(w, http.StatusOK, map[string]any{"items": s.credentialView})
+	writeJSON(w, http.StatusOK, map[string]any{"items": list})
 }
 func (s *Server) credentialAction(w http.ResponseWriter, r *http.Request) {
 	parts := strings.Split(strings.Trim(r.URL.Path, "/"), "/")
