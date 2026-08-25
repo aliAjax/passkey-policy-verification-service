@@ -1,0 +1,7 @@
+services:
+  webauthn:
+    build: ..
+    ports:
+      - "8080:8080"
+    environment:
+      AUTH_TOKEN: dev-token

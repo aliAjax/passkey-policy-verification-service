@@ -1,0 +1,5 @@
+http_addr: ":8080"
+auth_token: "dev-token"
+log_level: "info"
+challenge_ttl: "5m"
+session_ttl: "15m"
