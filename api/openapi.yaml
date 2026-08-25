@@ -1,0 +1,13 @@
+openapi: 3.0.3
+info:
+  title: WebAuthn Verification Service
+  version: 1.0.0
+paths:
+  /v1/registration/options:
+    post:
+      responses:
+        '200': {description: challenge}
+  /v1/registration/verify:
+    post:
+      responses:
+        '200': {description: verified}
