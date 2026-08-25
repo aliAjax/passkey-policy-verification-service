@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Passkey Verification Console</title>
+  <link rel="stylesheet" href="/console.css">
+</head>
+<body>
+  <header>
+    <div>
+      <span class="mark">PV</span>
+      <strong>Passkey Verification</strong>
+    </div>
+    <span id="health" class="status">Checking service</span>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Operations console</p>
+      <h1>WebAuthn policy checks</h1>
+      <p>Inspect relying-party configuration and verification events without exposing credential material.</p>
+    </section>
+    <section class="workspace">
+      <form id="query-form">
+        <label for="tenant">Tenant ID</label>
+        <div class="input-row">
+          <input id="tenant" name="tenant" value="tenant-demo" autocomplete="off">
+          <button type="submit">Load events</button>
+        </div>
+      </form>
+      <div class="summary" aria-live="polite">
+        <div><span>Service</span><strong id="service-state">Unknown</strong></div>
+        <div><span>Audit events</span><strong id="event-count">0</strong></div>
+        <div><span>Last check</span><strong id="checked-at">-</strong></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Time</th><th>Type</th><th>User</th><th>Result</th></tr></thead>
+          <tbody id="events"><tr><td colspan="4" class="empty">No events loaded</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/console.js"></script>
+</body>
+</html>
